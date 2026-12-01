@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>KazSpace — Қазақстандық ғарыш компаниясы</title>
+  <meta name="description" content="Мақсатымыз — жерсерік жасау, ұшыру және басқару тәжірибесін Қазақстанда қалыптастыру. KazNet жерсеріктік интернеті." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js" defer></script>
+  <style>
+    :root {
+      --bg: #040b18;
+      --bg-2: #08162d;
+      --card: rgba(11, 27, 54, 0.72);
+      --card-hover: rgba(15, 36, 72, 0.9);
+      --border: rgba(56, 189, 248, 0.2);
+      --border-gold: rgba(245, 197, 66, 0.42);
+      --ink: #f8fafc;
+      --muted: #9fb4cc;
+      --gold: #f5c542;
+      --gold-soft: rgba(245, 197, 66, 0.14);
+      --blue: #38bdf8;
+      --blue-soft: rgba(56, 189, 248, 0.14);
+      --success: #34d399;
+      --radius: 22px;
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #starfield {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .ambient-glow {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 65% 45% at 50% -10%, rgba(56, 189, 248, 0.18), transparent 70%),
+        radial-gradient(circle 420px at 88% 25%, rgba(245, 197, 66, 0.08), transparent 70%),
+        radial-gradient(circle 500px at 12% 78%, rgba(2, 132, 199, 0.12), transparent 70%);
+    }
+
+    main, nav, footer { position: relative; z-index: 1; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 0 22px; }
+
+    /* Nav */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(4, 11, 24, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.14);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 74px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 21px;
+      letter-spacing: 0.04em;
+    }
+    .brand-text span:first-child { color: var(--blue); }
+    .brand-text span:last-child { color: var(--gold); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+
+    .lang-switch {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      padding: 3px;
+    }
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-btn.active { background: var(--gold); color: #040b18; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 0;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, #f5c542, #eab308);
+      color: #040b18;
+      box-shadow: 0 10px 26px rgba(245, 197, 66, 0.26);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(245, 197, 66, 0.36); }
+    .btn-outline {
+      background: rgba(56, 189, 248, 0.08);
+      color: var(--ink);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+    }
+    .btn-outline:hover { background: rgba(56, 189, 248, 0.16); transform: translateY(-2px); }
+    .btn-sm { padding: 8px 16px; font-size: 13px; }
+
+    .menu-toggle {
+      display: none;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--ink);
+      border-radius: 10px;
+      width: 40px;
+      height: 40px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    @media (max-width: 920px) {
+      .nav-links, .nav-cta-desktop { display: none; }
+      .menu-toggle { display: inline-flex; }
+    }
+    .mobile-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      padding: 16px 22px 22px;
+      background: rgba(6, 16, 34, 0.96);
+      border-bottom: 1px solid var(--border);
+    }
+    .mobile-drawer.open { display: flex; }
+    .mobile-drawer a { padding: 8px 0; color: var(--muted); font-weight: 600; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+
+    /* Hero */
+    .hero { padding: 52px 0 36px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 36px;
+      align-items: center;
+    }
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; }
+    }
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 10px var(--gold);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.35); }
+    }
+    .hero h1 {
+      margin: 0 0 14px;
+      font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(32px, 4.6vw, 54px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      background: linear-gradient(135deg, #ffffff 25%, #f5c542 70%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-sub {
+      margin: 0 0 22px;
+      font-size: clamp(16px, 1.9vw, 18px);
+      color: var(--muted);
+    }
+    .pillars {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+    @media (max-width: 560px) { .pillars { grid-template-columns: 1fr; } }
+    .pillar {
+      background: rgba(11, 27, 54, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 15px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .pillar-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    /* Photo Cards */
+    .photo-showcase {
+      position: relative;
+      border-radius: 26px;
+      overflow: hidden;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      background: #071429;
+      box-shadow: var(--shadow);
+    }
+    .photo-showcase img {
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+      display: block;
+    }
+    .photo-overlay {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 20px;
+      background: linear-gradient(to top, rgba(4, 11, 24, 0.94) 20%, rgba(4, 11, 24, 0.55) 70%, transparent);
+    }
+    .telemetry-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .tele-item {
+      background: rgba(4, 11, 24, 0.78);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+      backdrop-filter: blur(8px);
+    }
+    .tele-item b { display: block; font-size: 16px; color: var(--gold); }
+    .tele-item span { font-size: 11px; color: var(--muted); }
+
+    /* Sections */
+    section { padding: 72px 0; }
+    .sec-head { max-width: 740px; margin-bottom: 32px; }
+    .tag {
+      display: inline-block;
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(25px, 3.6vw, 38px);
+      line-height: 1.15;
+    }
+    .lead { margin: 0; color: var(--muted); font-size: 17px; }
+
+    /* Context 99% block */
+    .split-card {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+    @media (max-width: 860px) { .split-card { grid-template-columns: 1fr; padding: 20px; } }
+    .media-frame {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: #061326;
+    }
+    .media-frame img {
+      width: 100%;
+      height: 290px;
+      object-fit: cover;
+      display: block;
+    }
+    .media-cap {
+      padding: 10px 14px;
+      font-size: 12px;
+      color: var(--muted);
+      background: rgba(4, 11, 24, 0.8);
+    }
+    .big-stat {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(46px, 6vw, 68px);
+      font-weight: 800;
+      line-height: 1;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+    .note-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(56, 189, 248, 0.08);
+      border-left: 3px solid var(--blue);
+      color: #dbeafe;
+      font-size: 14px;
+    }
+
+    /* Timeline / History */
+    .grid-2 { display: grid; gap: 20px; grid-template-columns: repeat(2, 1fr); }
+    .grid-3 { display: grid; gap: 20px; grid-template-columns: repeat(3, 1fr); }
+    .grid-4 { display: grid; gap: 18px; grid-template-columns: repeat(4, 1fr); }
+    @media (max-width: 960px) { .grid-4 { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 820px) { .grid-3, .grid-2 { grid-template-columns: 1fr; } }
+    @media (max-width: 560px) { .grid-4 { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--card);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .card:hover { transform: translateY(-4px); border-color: var(--border-gold); }
+    .year-pill {
+      display: inline-block;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid var(--border-gold);
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 19px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+
+    /* Services with real photos */
+    .service-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .service-card img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      display: block;
+    }
+    .service-body { padding: 24px; }
+    .service-body h3 { margin: 0 0 8px; font-size: 21px; color: var(--gold); }
+    .service-body p { margin: 0; color: var(--muted); font-size: 15px; }
+
+    /* Tariffs */
+    .tariff-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .tariff-card.featured {
+      border-color: var(--gold);
+      background: linear-gradient(160deg, rgba(245, 197, 66, 0.12), rgba(11, 27, 54, 0.88));
+    }
+    .tariff-card:hover { transform: translateY(-4px); }
+    .t-name { font-size: 22px; font-weight: 800; color: var(--ink); }
+    .t-price {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--gold);
+      margin: 10px 0 6px;
+    }
+    .t-speed {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--blue);
+      background: var(--blue-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .t-note { font-size: 14px; color: var(--muted); margin-bottom: 18px; }
+
+    /* Contact & Sources */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 860px) { .contact-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .contact-grid { grid-template-columns: 1fr; } }
+    .contact-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      text-align: center;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .contact-card:hover { transform: translateY(-3px); border-color: var(--gold); }
+    .c-lbl { font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--blue); font-weight: 700; margin-bottom: 6px; }
+    .c-val { font-size: 16px; font-weight: 700; color: var(--ink); word-break: break-word; }
+
+    .sources-box {
+      margin-top: 32px;
+      background: rgba(8, 22, 45, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      padding: 20px 24px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .sources-box b { color: var(--ink); }
+
+    footer {
+      border-top: 1px solid rgba(56, 189, 248, 0.14);
+      padding: 26px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+      background: rgba(4, 11, 24, 0.88);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(2, 6, 16, 0.8);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 440px;
+      background: #0a1b36;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      position: relative;
+      text-align: left;
+    }
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--ink);
+      cursor: pointer;
+      font-size: 18px;
+    }
+    .modal h3 { margin: 0 0 6px; font-size: 22px; color: var(--gold); }
+    .modal p { margin: 0 0 18px; font-size: 14px; color: var(--muted); }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+    .field input, .field select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      background: rgba(4, 11, 24, 0.75);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 15px;
+      outline: none;
+    }
+    .success-box { display: none; text-align: center; padding: 14px 8px; }
+    .success-box.show { display: block; }
+    .success-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: rgba(52, 211, 153, 0.16);
+      border: 2px solid var(--success);
+      color: var(--success);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      margin-bottom: 12px;
+    }
+    #liveQrBox {
+      background: #ffffff;
+      padding: 18px;
+      border-radius: 16px;
+      display: inline-flex;
+      justify-content: center;
+      margin: 8px auto 12px;
+    }
+
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+  <canvas id="starfield"></canvas>
+  <div class="ambient-glow"></div>
+
+  <nav>
+    <div class="wrap nav-inner">
+      <a href="#" class="brand">
+        <!-- KazSpace Shanyrak + Orbit Arrow Logo -->
+        <svg width="38" height="38" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="34" r="18" fill="none" stroke="#f5c542" stroke-width="3.2" />
+          <path d="M22 22 Q32 34 42 46 M42 22 Q32 34 22 46 M17 34 Q32 27 47 34 M27 17 Q34 34 27 51" fill="none" stroke="#f5c542" stroke-width="2.4" stroke-linecap="round" />
+          <path d="M8 42 C12 52, 34 49, 54 17" fill="none" stroke="#38bdf8" stroke-width="4.5" stroke-linecap="round" />
+          <polygon points="56,12 45,17 55,25" fill="#38bdf8" />
+        </svg>
+        <div class="brand-text"><span>KAZ</span><span>SPACE</span></div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#context" data-i18n="nav_ctx">Неге біз</a></li>
+        <li><a href="#history" data-i18n="nav_hist">Тарих</a></li>
+        <li><a href="#services" data-i18n="nav_svc">Қызметтер</a></li>
+        <li><a href="#tariffs" data-i18n="nav_tar">Тарифтер</a></li>
+        <li><a href="#roadmap" data-i18n="nav_plan">Жоспар</a></li>
+        <li><a href="#contact" data-i18n="nav_con">Байланыс</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="kk">ҚАЗ</button>
+          <button type="button" class="lang-btn" data-lang="ru">РУС</button>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm nav-cta-desktop" id="openQrBtn">QR</button>
+        <button type="button" class="btn btn-primary btn-sm nav-cta-desktop open-modal" data-i18n="nav_cta">Қосылу</button>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#context" data-i18n="nav_ctx">Неге біз</a>
+      <a href="#history" data-i18n="nav_hist">Тарих</a>
+      <a href="#services" data-i18n="nav_svc">Қызметтер</a>
+      <a href="#tariffs" data-i18n="nav_tar">Тарифтер</a>
+      <a href="#roadmap" data-i18n="nav_plan">Жоспар</a>
+      <a href="#contact" data-i18n="nav_con">Байланыс</a>
+      <button type="button" class="btn btn-primary btn-sm open-modal" data-i18n="nav_cta">Қосылу</button>
+    </div>
+  </nav>
+
+  <main>
+    <header class="hero">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div>
+            <div class="pill-badge">
+              <span class="pill-dot"></span>
+              <span data-i18n="hero_badge">Қазақстандық ғарыш компаниясы</span>
+            </div>
+            <h1 data-i18n="hero_title">Жерсерік, зымыран және KazNet — Қазақстанда!</h1>
+            <p class="hero-sub" data-i18n="hero_sub">
+              Мақсатымыз — жерсерік жасау, ұшыру және басқару тәжірибесін Қазақстанда қалыптастыру.
+            </p>
+            <div class="pillars">
+              <div class="pillar"><span class="pillar-dot"></span><span data-i18n="pil_1">Қайта қолданылатын зымыранмен жүк жеткізу</span></div>
+              <div class="pillar"><span class="pillar-dot"></span><span data-i18n="pil_2">KazNet жерсеріктік интернетін дамыту</span></div>
+            </div>
+            <div class="hero-actions">
+              <a href="#tariffs" class="btn btn-primary" data-i18n="hero_btn1">Тарифтерді көру</a>
+              <button type="button" class="btn btn-outline open-modal" data-i18n="hero_btn2">Өтінім қалдыру</button>
+            </div>
+          </div>
+
+          <div class="photo-showcase">
+            <img
+              src="https://commons.wikimedia.org/wiki/Special:FilePath/Two_3U_CubeSats.jpg?width=1200"
+              alt="Орбитадағы KazNet жерсеріктері"
+              onerror="this.src='https://commons.wikimedia.org/wiki/Special:FilePath/Satellite_orbit.jpg?width=1200'"
+            />
+            <div class="photo-overlay">
+              <div style="font-size:12px;font-weight:700;color:#38bdf8;letter-spacing:0.12em;text-transform:uppercase;" data-i18n="hero_img_tag">KAZNET · СЫНАҚ МАҚСАТТАРЫ</div>
+              <div class="telemetry-bar">
+                <div class="tele-item">
+                  <b>200 Мбит/с</b>
+                  <span data-i18n="tele_dl">Қабылдау шегі</span>
+                </div>
+                <div class="tele-item">
+                  <b>30 Мбит/с</b>
+                  <span data-i18n="tele_ul">Жіберу шегі</span>
+                </div>
+                <div class="tele-item">
+                  <b>40–70 мс</b>
+                  <span data-i18n="tele_ping">Сервер жауабы</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section id="context">
+      <div class="wrap">
+        <div class="split-card reveal">
+          <div>
+            <div class="tag" data-i18n="ctx_tag">2016 / ҚАЗАҚСТАН · НЕГЕ ӨЗ ЖЕРСЕРІГІМІЗ КЕРЕК?</div>
+            <div class="big-stat">99%</div>
+            <h2 data-i18n="ctx_title">Байланыс өзімізде — бірақ аппаратты кім жасады?</h2>
+            <p class="lead" data-i18n="ctx_lead">
+              2016 жылы ішкі нарықтағы жерсеріктік байланыс сыйымдылығының 99%-ын ұлттық оператор ұсынды (2011 жылы оның үлесі 12% еді).
+            </p>
+            <div class="note-box" data-i18n="ctx_note">
+              KazSat-2 мен KazSat-3 аппараттарын Ресей кәсіпорындары Thales Alenia Space компаниясымен бірге жасады. KAZSPACE осы технологияны Қазақстанның өз ішінде дамытуды мақсат етеді.
+            </div>
+          </div>
+          <div class="media-frame">
+            <img
+              src="https://commons.wikimedia.org/wiki/Special:FilePath/Qarman_CubeSat_in_Hertz_test_chamber_23544725971_12591f5a27_o.jpg?width=1200"
+              alt="Жерсерікті зертханада сынау"
+            />
+            <div class="media-cap" data-i18n="ctx_cap">Шағын жерсерікті сынақ камерасында тексеру (нақты инженерлік аппарат үлгісі)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="history">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div class="tag" data-i18n="hist_tag">KAZSPACE / ЖОБАЛЫҚ ТАРИХ</div>
+          <h2 data-i18n="hist_title">Зертханадан орбитаға дейін (2016–2026)</h2>
+        </div>
+
+        <div class="grid-4">
+          <article class="card reveal">
+            <span class="year-pill">2016–2018</span>
+            <h3 data-i18n="h1_t">Алғашқы зертхана</h3>
+            <p data-i18n="h1_p">Қазақстандық инженерлер университет зертханасында шағын жерсеріктің үлгісін құрастырды. Алғашқы студенттер осы топқа қосылды.</p>
+          </article>
+          <article class="card reveal">
+            <span class="year-pill">2019–2022</span>
+            <h3 data-i18n="h2_t">Бірлескен сынақ</h3>
+            <p data-i18n="h2_p">Халықаралық серіктеспен бірге инженерлер жерсерік жабдығын сынап, аппараттан келетін деректерді жерүсті станциясында қабылдауды меңгерді.</p>
+          </article>
+          <article class="card reveal">
+            <span class="year-pill">2023–2025</span>
+            <h3 data-i18n="h3_t">Бір сатының екі ұшуы</h3>
+            <p data-i18n="h3_p">Зымыранның бірінші сатысы ұшудан кейін Жерге оралды. Тексеруден өткен сол саты келесі ұшырылымда қайта пайдаланылды.</p>
+          </article>
+          <article class="card reveal">
+            <span class="year-pill">2026</span>
+            <h3 data-i18n="h4_t">KazNet орбитада</h3>
+            <p data-i18n="h4_p">KAZSPACE зымыраны алғашқы KazNet байланыс жерсеріктерін төмен орбитаға шығарды. Жердегі басқару тобы алғашқы сигналды қабылдады.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div class="tag" data-i18n="svc_tag">KAZSPACE / ҚЫЗМЕТТЕР</div>
+          <h2 data-i18n="svc_title">Орбитаға жүк, ауылға интернет</h2>
+          <p class="lead" data-i18n="svc_lead">Нақты жылдамдық пен кідіріс далалық сынақта өлшенеді.</p>
+        </div>
+
+        <div class="grid-2">
+          <article class="service-card reveal">
+            <img
+              src="https://commons.wikimedia.org/wiki/Special:FilePath/Soyuz_TMA-13_erected_at_Baikonur_Cosmodrome_launch_pad.jpg?width=1200"
+              alt="Байқоңыр ғарыш айлағындағы зымыран"
+            />
+            <div class="service-body">
+              <h3 data-i18n="s1_t">Ғарышқа жүк жеткізу</h3>
+              <p data-i18n="s1_p">Ғылыми зертхана немесе кәсіпорын шағын жерсерігіне ортақ ұшырылымнан орын алады.</p>
+            </div>
+          </article>
+
+          <article class="service-card reveal">
+            <img
+              src="https://commons.wikimedia.org/wiki/Special:FilePath/A_Batelco_Earth_Station.JPG?width=1200"
+              alt="Жерүсті байланыс станциясы"
+            />
+            <div class="service-body">
+              <h3 data-i18n="s2_t">KazNet байланысы</h3>
+              <p data-i18n="s2_p">Ауылдағы терминал төмен орбитадағы жерсерік арқылы жерүсті станциясына қосылады.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="tariffs">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div class="tag" data-i18n="tar_tag">KAZNET / ПИЛОТТЫҚ ҰСЫНЫС</div>
+          <h2 data-i18n="tar_title">Айлық тарифтер</h2>
+          <p class="lead" data-i18n="tar_lead">Жабдық құны бөлек есептеледі. Өтінім қалдыру арқылы пилоттық қосылуға жазылуға болады.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="tariff-card reveal">
+            <div>
+              <div class="t-name" data-i18n="t1_n">Үй</div>
+              <div class="t-price">14 900 ₸ <span style="font-size:15px;color:var(--muted);font-weight:500;" data-i18n="per_mo">/ айына</span></div>
+              <div class="t-speed" data-i18n="t1_s">100 / 15 Мбит/с дейін</div>
+              <p class="t-note" data-i18n="t1_p">Ауылдағы үйлер мен отбасыларға арналған тұрақты спутниктік интернет.</p>
+            </div>
+            <button type="button" class="btn btn-outline open-modal" data-plan="Үй — 14 900 ₸" data-i18n="t_btn">Тапсырыс беру</button>
+          </div>
+
+          <div class="tariff-card featured reveal">
+            <div>
+              <div class="t-name" data-i18n="t2_n">Дала</div>
+              <div class="t-price">24 900 ₸ <span style="font-size:15px;color:var(--muted);font-weight:500;" data-i18n="per_mo">/ айына</span></div>
+              <div class="t-speed" data-i18n="t2_s">150 / 20 Мбит/с дейін</div>
+              <p class="t-note" data-i18n="t2_p">«Дала» терминалын мал жайылымдары мен тұрақтар арасында көшіруге болады.</p>
+            </div>
+            <button type="button" class="btn btn-primary open-modal" data-plan="Дала — 24 900 ₸" data-i18n="t_btn">Тапсырыс беру</button>
+          </div>
+
+          <div class="tariff-card reveal">
+            <div>
+              <div class="t-name" data-i18n="t3_n">Кәсіп</div>
+              <div class="t-price">49 900 ₸ <span style="font-size:15px;color:var(--muted);font-weight:500;" data-i18n="per_mo">/ айына</span></div>
+              <div class="t-speed" data-i18n="t3_s">200 / 30 Мбит/с дейін</div>
+              <p class="t-note" data-i18n="t3_p">Кәсіпорындар мен өндіріс алаңдарына. «Кәсіп» өтінімдеріне басымдық беріледі.</p>
+            </div>
+            <button type="button" class="btn btn-outline open-modal" data-plan="Кәсіп — 49 900 ₸" data-i18n="t_btn">Тапсырыс беру</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="roadmap">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div class="tag" data-i18n="plan_tag">KAZSPACE / ДАМУ ЖОСПАРЫ</div>
+          <h2 data-i18n="plan_title">Келесі ұшырылымға дейін</h2>
+        </div>
+
+        <div class="grid-3">
+          <div class="card reveal">
+            <span class="year-pill">2027</span>
+            <h3 data-i18n="r1_t">Далалық өлшеулер</h3>
+            <p data-i18n="r1_p">Ауылда, шаруашылықта және өндіріс алаңында жылдамдық пен байланыс үзілістерін өлшеу.</p>
+          </div>
+          <div class="card reveal">
+            <span class="year-pill">2028</span>
+            <h3 data-i18n="r2_t">Тұрақты желі және жүк</h3>
+            <p data-i18n="r2_p">Алғашқы клиенттерді тұрақты желіге қосу және коммерциялық жүкке келісім жасау.</p>
+          </div>
+          <div class="card reveal">
+            <span class="year-pill">2029–2030</span>
+            <h3 data-i18n="r3_t">Жаңа жерсеріктер</h3>
+            <p data-i18n="r3_p">Сынақ нәтижесі мен сұранысқа қарай жаңа жерсеріктерді ұшырып, қамту аумағын кеңейту.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="sec-head reveal" style="text-align:center;margin-left:auto;margin-right:auto;">
+          <div class="tag" data-i18n="con_tag">БАЙЛАНЫС ЖӘНЕ ДЕРЕККӨЗДЕР</div>
+          <h2 data-i18n="con_title">Бізбен бірге ғарышқа!</h2>
+        </div>
+
+        <div class="contact-grid reveal">
+          <a href="tel:+77785737492" class="contact-card">
+            <div class="c-lbl" data-i18n="c_phone">Телефон</div>
+            <div class="c-val">+7 778 573 74 92</div>
+          </a>
+          <a href="https://wa.me/77785737492" target="_blank" rel="noopener" class="contact-card">
+            <div class="c-lbl">WhatsApp</div>
+            <div class="c-val">+7 778 573 74 92</div>
+          </a>
+          <div class="contact-card">
+            <div class="c-lbl">Instagram</div>
+            <div class="c-val">@kazspace.kz</div>
+          </div>
+          <a href="mailto:info@kazspace.kz" class="contact-card">
+            <div class="c-lbl">Email</div>
+            <div class="c-val">info@kazspace.kz</div>
+          </a>
+        </div>
+
+        <div class="sources-box reveal">
+          <b data-i18n="src_title">Дереккөздер:</b>
+          <span data-i18n="src_txt">
+            ҚР Аэроғарыш комитеті (2011 және 2016 жылдардағы ұлттық оператор үлесі — gov.kz/org/kazcosmos/press/news/details/25301) · KazSat-2 және KazSat-3 ресми сипаттамасы (gov.kz/org/maidd/activities/802). KAZSPACE тарихы, бағалары және жоспарлары оқу жобасына арналған.
+          </span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span data-i18n="footer_txt">© 2026 KazSpace · Жұлдыздарға – бірге! · +7 778 573 74 92</span>
+    </div>
+  </footer>
+
+  <!-- Order Modal -->
+  <div class="modal-backdrop" id="orderModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="modal-close" id="closeModal" aria-label="Close">×</button>
+      <div id="modalFormWrap">
+        <h3 id="modalTitle" data-i18n="m_title">KazNet-ке қосылу</h3>
+        <p data-i18n="m_sub">Байланыс деректеріңізді қалдырыңыз — біз +7 778 573 74 92 арқылы хабарласамыз.</p>
+        <form id="orderForm">
+          <div class="field">
+            <label for="inpName" data-i18n="m_name">Аты-жөніңіз</label>
+            <input id="inpName" type="text" required placeholder="Ілияс" />
+          </div>
+          <div class="field">
+            <label for="inpPhone" data-i18n="m_phone">Телефон нөмірі</label>
+            <input id="inpPhone" type="tel" required placeholder="+7 778 573 74 92" />
+          </div>
+          <div class="field">
+            <label for="inpPlan" data-i18n="m_plan">Тариф</label>
+            <select id="inpPlan">
+              <option value="Үй — 14 900 ₸">Үй — 14 900 ₸ (100/15 Мбит/с)</option>
+              <option value="Дала — 24 900 ₸">Дала — 24 900 ₸ (150/20 Мбит/с)</option>
+              <option value="Кәсіп — 49 900 ₸">Кәсіп — 49 900 ₸ (200/30 Мбит/с)</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%" data-i18n="m_submit">Өтінім жіберу</button>
+        </form>
+      </div>
+      <div class="success-box" id="modalSuccess">
+        <div class="success-icon">✓</div>
+        <h3 data-i18n="m_ok_t">Өтінім қабылданды!</h3>
+        <p data-i18n="m_ok_p">Рахмет! Біз жақын арада +7 778 573 74 92 нөмірі арқылы сізбен байланысамыз.</p>
+        <button type="button" class="btn btn-outline btn-sm" id="okDone" data-i18n="m_close">Жабу</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live QR Modal -->
+  <div class="modal-backdrop" id="qrModal" aria-hidden="true">
+    <div class="modal" style="text-align:center;" role="dialog" aria-modal="true">
+      <button type="button" class="modal-close" id="closeQrModal" aria-label="Close">×</button>
+      <h3>KazSpace QR</h3>
+      <p id="qrUrlHint" style="word-break:break-all;font-size:12px;"></p>
+      <div id="liveQrBox"><div id="liveQr"></div></div>
+      <div style="font-size:13px;color:var(--muted);" data-i18n="qr_tip">Сайт сілтемесін телефонмен сканерлеңіз</div>
+    </div>
+  </div>
+
+  <script>
+    const i18n = {
+      kk: {
+        nav_ctx: "Неге біз",
+        nav_hist: "Тарих",
+        nav_svc: "Қызметтер",
+        nav_tar: "Тарифтер",
+        nav_plan: "Жоспар",
+        nav_con: "Байланыс",
+        nav_cta: "Қосылу",
+        hero_badge: "Қазақстандық ғарыш компаниясы",
+        hero_title: "Жерсерік, зымыран және KazNet — Қазақстанда!",
+        hero_sub: "Мақсатымыз — жерсерік жасау, ұшыру және басқару тәжірибесін Қазақстанда қалыптастыру.",
+        pil_1: "Қайта қолданылатын зымыранмен жүк жеткізу",
+        pil_2: "KazNet жерсеріктік интернетін дамыту",
+        hero_btn1: "Тарифтерді көру",
+        hero_btn2: "Өтінім қалдыру",
+        hero_img_tag: "KAZNET · СЫНАҚ МАҚСАТТАРЫ",
+        tele_dl: "Қабылдау шегі",
+        tele_ul: "Жіберу шегі",
+        tele_ping: "Сервер жауабы",
+        ctx_tag: "2016 / ҚАЗАҚСТАН · НЕГЕ ӨЗ ЖЕРСЕРІГІМІЗ КЕРЕК?",
+        ctx_title: "Байланыс өзімізде — бірақ аппаратты кім жасады?",
+        ctx_lead: "2016 жылы ішкі нарықтағы жерсеріктік байланыс сыйымдылығының 99%-ын ұлттық оператор ұсынды (2011 жылы оның үлесі 12% еді).",
+        ctx_note: "KazSat-2 мен KazSat-3 аппараттарын Ресей кәсіпорындары Thales Alenia Space компаниясымен бірге жасады. KAZSPACE осы технологияны Қазақстанның өз ішінде дамытуды мақсат етеді.",
+        ctx_cap: "Шағын жерсерікті сынақ камерасында тексеру (нақты инженерлік аппарат үлгісі)",
+        hist_tag: "KAZSPACE / ЖОБАЛЫҚ ТАРИХ",
+        hist_title: "Зертханадан орбитаға дейін (2016–2026)",
+        h1_t: "Алғашқы зертхана",
+        h1_p: "Қазақстандық инженерлер университет зертханасында шағын жерсеріктің үлгісін құрастырды. Алғашқы студенттер осы топқа қосылды.",
+        h2_t: "Бірлескен сынақ",
+        h2_p: "Халықаралық серіктеспен бірге инженерлер жерсерік жабдығын сынап, аппараттан келетін деректерді жерүсті станциясында қабылдауды меңгерді.",
+        h3_t: "Бір сатының екі ұшуы",
+        h3_p: "Зымыранның бірінші сатысы ұшудан кейін Жерге оралды. Тексеруден өткен сол саты келесі ұшырылымда қайта пайдаланылды.",
+        h4_t: "KazNet орбитада",
+        h4_p: "KAZSPACE зымыраны алғашқы KazNet байланыс жерсеріктерін төмен орбитаға шығарды. Жердегі басқару тобы алғашқы сигналды қабылдады.",
+        svc_tag: "KAZSPACE / ҚЫЗМЕТТЕР",
+        svc_title: "Орбитаға жүк, ауылға интернет",
+        svc_lead: "Нақты жылдамдық пен кідіріс далалық сынақта өлшенеді.",
+        s1_t: "Ғарышқа жүк жеткізу",
+        s1_p: "Ғылыми зертхана немесе кәсіпорын шағын жерсерігіне ортақ ұшырылымнан орын алады.",
+        s2_t: "KazNet байланысы",
+        s2_p: "Ауылдағы терминал төмен орбитадағы жерсерік арқылы жерүсті станциясына қосылады.",
+        tar_tag: "KAZNET / ПИЛОТТЫҚ ҰСЫНЫС",
+        tar_title: "Айлық тарифтер",
+        tar_lead: "Жабдық құны бөлек есептеледі. Өтінім қалдыру арқылы пилоттық қосылуға жазылуға болады.",
+        t1_n: "Үй",
+        t1_s: "100 / 15 Мбит/с дейін",
+        t1_p: "Ауылдағы үйлер мен отбасыларға арналған тұрақты спутниктік интернет.",
+        t2_n: "Дала",
+        t2_s: "150 / 20 Мбит/с дейін",
+        t2_p: "«Дала» терминалын мал жайылымдары мен тұрақтар арасында көшіруге болады.",
+        t3_n: "Кәсіп",
+        t3_s: "200 / 30 Мбит/с дейін",
+        t3_p: "Кәсіпорындар мен өндіріс алаңдарына. «Кәсіп» өтінімдеріне басымдық беріледі.",
+        per_mo: "/ айына",
+        t_btn: "Тапсырыс беру",
+        plan_tag: "KAZSPACE / ДАМУ ЖОСПАРЫ",
+        plan_title: "Келесі ұшырылымға дейін",
+        r1_t: "Далалық өлшеулер",
+        r1_p: "Ауылда, шаруашылықта және өндіріс алаңында жылдамдық пен байланыс үзілістерін өлшеу.",
+        r2_t: "Тұрақты желі және жүк",
+        r2_p: "Алғашқы клиенттерді тұрақты желіге қосу және коммерциялық жүкке келісім жасау.",
+        r3_t: "Жаңа жерсеріктер",
+        r3_p: "Сынақ нәтижесі мен сұранысқа қарай жаңа жерсеріктерді ұшырып, қамту аумағын кеңейту.",
+        con_tag: "БАЙЛАНЫС ЖӘНЕ ДЕРЕККӨЗДЕР",
+        con_title: "Бізбен бірге ғарышқа!",
+        c_phone: "Телефон",
+        src_title: "Дереккөздер:",
+        src_txt: "ҚР Аэроғарыш комитеті (2011 және 2016 жылдардағы ұлттық оператор үлесі — gov.kz/org/kazcosmos/press/news/details/25301) · KazSat-2 және KazSat-3 ресми сипаттамасы (gov.kz/org/maidd/activities/802). KAZSPACE тарихы, бағалары және жоспарлары оқу жобасына арналған.",
+        footer_txt: "© 2026 KazSpace · Жұлдыздарға – бірге! · +7 778 573 74 92",
+        m_title: "KazNet-ке қосылу",
+        m_sub: "Байланыс деректеріңізді қалдырыңыз — біз +7 778 573 74 92 арқылы хабарласамыз.",
+        m_name: "Аты-жөніңіз",
+        m_phone: "Телефон нөмірі",
+        m_plan: "Тариф",
+        m_submit: "Өтінім жіберу",
+        m_ok_t: "Өтінім қабылданды!",
+        m_ok_p: "Рахмет! Біз жақын арада +7 778 573 74 92 нөмірі арқылы сізбен байланысамыз.",
+        m_close: "Жабу",
+        qr_tip: "Сайт сілтемесін телефонмен сканерлеңіз"
+      },
+      ru: {
+        nav_ctx: "Зачем мы",
+        nav_hist: "История",
+        nav_svc: "Услуги",
+        nav_tar: "Тарифы",
+        nav_plan: "План",
+        nav_con: "Контакты",
+        nav_cta: "Подключиться",
+        hero_badge: "Казахстанская космическая компания",
+        hero_title: "Спутники, ракеты и KazNet — в Казахстане!",
+        hero_sub: "Наша цель — сформировать в Казахстане собственный опыт создания, запуска и управления спутниками.",
+        pil_1: "Доставка грузов многоразовой ракетой",
+        pil_2: "Развитие спутникового интернета KazNet",
+        hero_btn1: "Смотреть тарифы",
+        hero_btn2: "Оставить заявку",
+        hero_img_tag: "KAZNET · ЦЕЛИ ИСПЫТАНИЙ",
+        tele_dl: "Предел приёма",
+        tele_ul: "Предел отдачи",
+        tele_ping: "Отклик сервера",
+        ctx_tag: "2016 / КАЗАХСТАН · ЗАЧЕМ СВОИ СПУТНИКИ?",
+        ctx_title: "Связь наша — но кто создал сами спутники?",
+        ctx_lead: "В 2016 году 99% ёмкости спутниковой связи на внутреннем рынке обеспечивал национальный оператор (в 2011 году доля была 12%).",
+        ctx_note: "Аппараты KazSat-2 и KazSat-3 были созданы российскими предприятиями совместно с Thales Alenia Space. KAZSPACE нацелен развивать эти компетенции внутри Казахстана.",
+        ctx_cap: "Испытание малого спутника в тестовой камере (реальный инженерный аппарат)",
+        hist_tag: "KAZSPACE / ИСТОРИЯ ПРОЕКТА",
+        hist_title: "От лаборатории до орбиты (2016–2026)",
+        h1_t: "Первая лаборатория",
+        h1_p: "Казахстанские инженеры собрали прототип малого спутника в университетской лаборатории. К команде присоединились первые студенты.",
+        h2_t: "Совместные испытания",
+        h2_p: "Вместе с международным партнёром инженеры испытали бортовое оборудование и освоили приём данных на наземной станции.",
+        h3_t: "Два полёта одной ступени",
+        h3_p: "Первая ступень ракеты вернулась на Землю после пуска. После проверки та же ступень была повторно использована в следующем запуске.",
+        h4_t: "KazNet на орбите",
+        h4_p: "Ракета KAZSPACE вывела первые спутники связи KazNet на низкую орбиту. Наземная группа управления приняла первый сигнал.",
+        svc_tag: "KAZSPACE / УСЛУГИ",
+        svc_title: "Груз на орбиту, интернет в аул",
+        svc_lead: "Реальная скорость и задержка измеряются в ходе полевых испытаний.",
+        s1_t: "Доставка грузов в космос",
+        s1_p: "Научная лаборатория или предприятие получает место на совместном запуске для своего малого спутника.",
+        s2_t: "Связь KazNet",
+        s2_p: "Терминал в ауле подключается к наземной станции через спутник на низкой орбите.",
+        tar_tag: "KAZNET / ПИЛОТНОЕ ПРЕДЛОЖЕНИЕ",
+        tar_title: "Месячные тарифы",
+        tar_lead: "Стоимость оборудования рассчитывается отдельно. Можно оставить заявку на пилотное подключение.",
+        t1_n: "Үй (Дом)",
+        t1_s: "до 100 / 15 Мбит/с",
+        t1_p: "Стабильный спутниковый интернет для сельских домов и семей.",
+        t2_n: "Дала (Степь)",
+        t2_s: "до 150 / 20 Мбит/с",
+        t2_p: "Терминал «Дала» можно свободно переносить между пастбищами и стоянками.",
+        t3_n: "Кәсіп (Бизнес)",
+        t3_s: "до 200 / 30 Мбит/с",
+        t3_p: "Для предприятий и производственных площадок. Заявкам «Кәсіп» даётся приоритет.",
+        per_mo: "/ мес",
+        t_btn: "Заказать",
+        plan_tag: "KAZSPACE / ПЛАН РАЗВИТИЯ",
+        plan_title: "До следующего запуска",
+        r1_t: "Полевые замеры",
+        r1_p: "Измерение скорости и стабильности связи в аулах, хозяйствах и на производственных площадках.",
+        r2_t: "Постоянная сеть и грузы",
+        r2_p: "Подключение первых клиентов к постоянной сети и заключение контрактов на коммерческие запуски.",
+        r3_t: "Новые спутники",
+        r3_p: "Запуск новых спутников по итогам испытаний и спроса для расширения зоны покрытия.",
+        con_tag: "КОНТАКТЫ И ИСТОЧНИКИ",
+        con_title: "С нами в космос!",
+        c_phone: "Телефон",
+        src_title: "Источники:",
+        src_txt: "Аэрокосмический комитет РК (доля нац. оператора в 2011 и 2016 гг. — gov.kz/org/kazcosmos/press/news/details/25301) · Официальное описание KazSat-2 и KazSat-3 (gov.kz/org/maidd/activities/802). История, цены и планы KAZSPACE созданы для учебного проекта.",
+        footer_txt: "© 2026 KazSpace · К звёздам – вместе! · +7 778 573 74 92",
+        m_title: "Подключение к KazNet",
+        m_sub: "Оставьте контакты — мы свяжемся с вами по номеру +7 778 573 74 92.",
+        m_name: "Ваше имя",
+        m_phone: "Номер телефона",
+        m_plan: "Тариф",
+        m_submit: "Отправить заявку",
+        m_ok_t: "Заявка принята!",
+        m_ok_p: "Спасибо! Мы скоро свяжемся с вами по номеру +7 778 573 74 92.",
+        m_close: "Закрыть",
+        qr_tip: "Отсканируйте ссылку на сайт камерой телефона"
+      }
+    };
+
+    function applyLang(lang) {
+      document.documentElement.lang = lang;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (i18n[lang][key]) el.textContent = i18n[lang][key];
+      });
+      document.querySelectorAll(".lang-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.lang === lang);
+      });
+    }
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => applyLang(btn.dataset.lang));
+    });
+
+    const drawer = document.getElementById("mobileDrawer");
+    document.getElementById("menuToggle").addEventListener("click", () => drawer.classList.toggle("open"));
+    drawer.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => drawer.classList.remove("open")));
+
+    // Order modal
+    const modal = document.getElementById("orderModal");
+    const formWrap = document.getElementById("modalFormWrap");
+    const successBox = document.getElementById("modalSuccess");
+    const planSelect = document.getElementById("inpPlan");
+
+    function openModal(plan) {
+      if (plan) planSelect.value = plan;
+      formWrap.style.display = "block";
+      successBox.classList.remove("show");
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+    }
+    function closeModal() {
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+    }
+
+    document.querySelectorAll(".open-modal").forEach((b) => {
+      b.addEventListener("click", () => openModal(b.dataset.plan || ""));
+    });
+    document.getElementById("closeModal").addEventListener("click", closeModal);
+    document.getElementById("okDone").addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+    document.getElementById("orderForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      formWrap.style.display = "none";
+      successBox.classList.add("show");
+    });
+
+    // Live QR modal
+    const qrModal = document.getElementById("qrModal");
+    const liveQr = document.getElementById("liveQr");
+    document.getElementById("openQrBtn").addEventListener("click", () => {
+      const url = window.location.href.startsWith("http") ? window.location.href : "https://kazspace.kz";
+      document.getElementById("qrUrlHint").textContent = url;
+      liveQr.innerHTML = "";
+      if (typeof QRCode !== "undefined") {
+        new QRCode(liveQr, { text: url, width: 200, height: 200, colorDark: "#040b18", colorLight: "#ffffff" });
+      }
+      qrModal.classList.add("open");
+    });
+    document.getElementById("closeQrModal").addEventListener("click", () => qrModal.classList.remove("open"));
+    qrModal.addEventListener("click", (e) => { if (e.target === qrModal) qrModal.classList.remove("open"); });
+
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+    // Starfield
+    const canvas = document.getElementById("starfield");
+    const ctx = canvas.getContext("2d");
+    let stars = [];
+    function resizeStars() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      stars = Array.from({ length: 90 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.5 + 0.4,
+        a: Math.random(),
+        d: (Math.random() * 0.015 + 0.004) * (Math.random() > 0.5 ? 1 : -1)
+      }));
+    }
+    function drawStars() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const s of stars) {
+        s.a += s.d;
+        if (s.a > 1 || s.a < 0.15) s.d *= -1;
+        ctx.fillStyle = `rgba(226, 240, 255, ${s.a.toFixed(2)})`;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      requestAnimationFrame(drawStars);
+    }
+    window.addEventListener("resize", resizeStars);
+    resizeStars();
+    drawStars();
+  </script>
+</body>
+</html>
